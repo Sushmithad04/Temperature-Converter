@@ -1,0 +1,8 @@
+com\tempconverter\gui\TemperatureConverterGUI$2.class
+com\tempconverter\model\ConversionRecord.class
+com\tempconverter\model\TemperatureUnit.class
+com\tempconverter\gui\TemperatureConverterGUI.class
+com\tempconverter\Main.class
+com\tempconverter\service\TemperatureConverterService.class
+com\tempconverter\cli\TemperatureConverterCLI.class
+com\tempconverter\gui\TemperatureConverterGUI$1.class

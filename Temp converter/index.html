@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThermoConvert - Modern Temperature Platform</title>
+  <meta name="description" content="A state-of-the-art interactive temperature conversion platform featuring real-time bidirectional conversion between Celsius, Fahrenheit, Kelvin, and Rankine with live visual thermometer gauge.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ambient Glowing Background Orbs -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+
+  <div class="app-wrapper">
+
+    <!-- App Header -->
+    <header class="app-header">
+      <div class="logo-container">
+        <div class="logo-icon">🌡️</div>
+        <div class="logo-text">
+          <h1>ThermoConvert</h1>
+          <p>Next-Gen Temperature Conversion Platform</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge">v2.0 Web Edition</span>
+        <span class="badge">Real-Time Engine</span>
+      </div>
+    </header>
+
+    <!-- Main Grid Content -->
+    <div class="main-grid">
+
+      <!-- Left Column: Converter Core & Multi-Matrix -->
+      <main class="left-column" style="display: flex; flex-direction: column; gap: 1.75rem;">
+
+        <!-- Main Interactive Converter Card -->
+        <section class="glass-card">
+          <div class="card-header">
+            <h2>⚡ Live Temperature Converter</h2>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Bidirectional Calculation</span>
+          </div>
+
+          <div class="converter-controls">
+            <div class="input-group">
+              <label for="temp-input">Temperature Input</label>
+              <div class="input-with-unit">
+                <input type="number" id="temp-input" class="input-field" value="0" step="any" placeholder="Enter value...">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="source-unit">From Unit</label>
+              <select id="source-unit" class="select-field">
+                <option value="CELSIUS" selected>Celsius (°C)</option>
+                <option value="FAHRENHEIT">Fahrenheit (°F)</option>
+                <option value="KELVIN">Kelvin (K)</option>
+                <option value="RANKINE">Rankine (°R)</option>
+              </select>
+            </div>
+
+            <button id="swap-btn" class="swap-btn" title="Swap conversion direction" aria-label="Swap units">⇄</button>
+
+            <div class="input-group">
+              <label for="target-unit">To Unit</label>
+              <select id="target-unit" class="select-field">
+                <option value="CELSIUS">Celsius (°C)</option>
+                <option value="FAHRENHEIT" selected>Fahrenheit (°F)</option>
+                <option value="KELVIN">Kelvin (K)</option>
+                <option value="RANKINE">Rankine (°R)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Hero Display Box -->
+          <div class="result-hero">
+            <div class="result-value-container">
+              <span id="result-value" class="result-number">32.00</span>
+              <span id="result-unit-symbol" class="result-unit-symbol">°F</span>
+            </div>
+            <div id="formula-view" class="formula-text">Formula: °F = (°C × 9/5) + 32</div>
+            <div id="error-msg" class="error-banner"></div>
+          </div>
+
+          <!-- Multi-Unit Comparison Grid -->
+          <div class="multi-grid">
+            <div class="unit-card">
+              <span class="unit-name">Celsius</span>
+              <span id="matrix-c" class="unit-val">0.00 °C</span>
+            </div>
+            <div class="unit-card">
+              <span class="unit-name">Fahrenheit</span>
+              <span id="matrix-f" class="unit-val">32.00 °F</span>
+            </div>
+            <div class="unit-card">
+              <span class="unit-name">Kelvin</span>
+              <span id="matrix-k" class="unit-val">273.15 K</span>
+            </div>
+            <div class="unit-card">
+              <span class="unit-name">Rankine</span>
+              <span id="matrix-r" class="unit-val">491.67 °R</span>
+            </div>
+          </div>
+
+          <!-- Presets Gallery -->
+          <div class="presets-section">
+            <span class="presets-label">Reference Temperature Presets:</span>
+            <div class="preset-chips">
+              <button class="chip-btn" id="preset-freezing">🧊 Water Freezing (0°C)</button>
+              <button class="chip-btn" id="preset-room">🏠 Room Temp (20°C)</button>
+              <button class="chip-btn" id="preset-body">🌡️ Human Body (37°C)</button>
+              <button class="chip-btn" id="preset-boiling">♨️ Water Boiling (100°C)</button>
+              <button class="chip-btn" id="preset-abs-zero">❄️ Absolute Zero (-273.15°C)</button>
+              <button class="chip-btn" id="preset-dry-ice">🧊 Dry Ice (-78.5°C)</button>
+              <button class="chip-btn" id="preset-sun">☀️ Sun Surface (5505°C)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Batch Conversion Tool -->
+        <section class="glass-card">
+          <div class="card-header">
+            <h2>📊 Batch Temperature Conversion</h2>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Comma Separated Values</span>
+          </div>
+
+          <div style="display: flex; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
+            <input type="text" id="batch-input" class="input-field" style="font-size: 1rem; font-weight: 500; flex: 1; min-width: 250px;" value="-40, 0, 20, 37, 100, 212" placeholder="e.g. -40, 0, 37, 100...">
+            <button id="batch-convert-btn" class="btn-primary">Compute Batch</button>
+          </div>
+
+          <div class="table-container">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Input (°C)</th>
+                  <th>Fahrenheit (°F)</th>
+                  <th>Kelvin (K)</th>
+                  <th>Rankine (°R)</th>
+                </tr>
+              </thead>
+              <tbody id="batch-table-body">
+                <!-- Dynamically Populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Conversion History Section -->
+        <section class="glass-card">
+          <div class="card-header">
+            <h2>📜 Conversion History</h2>
+            <div style="display: flex; gap: 0.6rem;">
+              <button id="export-csv-btn" class="btn-secondary">📥 Export CSV</button>
+              <button id="clear-history-btn" class="btn-secondary" style="color: var(--accent-rose);">Clear Log</button>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Source Value</th>
+                  <th>Target Result</th>
+                  <th>Formula Applied</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <!-- Dynamically Populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Right Column: Visual Thermometer Sidebar -->
+      <aside class="right-column">
+        <div class="glass-card thermometer-card" style="position: sticky; top: 2rem;">
+          <h2>🌡️ Thermal Gauge</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">Live Visual Gauge</p>
+
+          <div class="thermometer-container">
+            <div class="thermometer-glass">
+              <div id="thermo-liquid" class="thermometer-liquid"></div>
+            </div>
+            <div id="thermo-bulb" class="thermometer-bulb"></div>
+
+            <div class="thermometer-ticks">
+              <span>100°C</span>
+              <span>75°C</span>
+              <span>50°C</span>
+              <span>25°C</span>
+              <span>0°C</span>
+              <span>-25°C</span>
+            </div>
+          </div>
+
+          <div id="thermal-badge" class="thermal-state-badge">Freezing Point</div>
+          <p id="thermal-desc" style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.75rem; padding: 0 0.5rem;">
+            Water freezes at this temperature under normal atmospheric pressure.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>ThermoConvert Platform • Crafted with HTML5, CSS Glassmorphism, and Vanilla JavaScript</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
